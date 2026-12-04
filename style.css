@@ -1596,6 +1596,220 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   ADMIN PANEL ADDITIONAL STYLES
+   ========================================================================== */
+
+/* Admin Toast */
+#adminToast.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--espresso);
+    color: var(--cream);
+    padding: 1rem 1.6rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--caramel);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    z-index: 3000;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: var(--transition-fast);
+}
+
+#adminToast.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add Product Modal specific styles */
+.modal-card input[type="file"] {
+    display: block;
+    width: 100%;
+}
+
+.modal-card input[type="file"]::file-selector-button {
+    background-color: var(--caramel);
+    border: var(--border-espresso);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1rem;
+    margin-right: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--espresso-dark);
+    cursor: pointer;
+    box-shadow: var(--shadow-retro-sm);
+    transition: var(--transition-fast);
+}
+
+.modal-card input[type="file"]::file-selector-button:hover {
+    background-color: var(--caramel-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-retro);
+}
+
+.modal-card select,
+.modal-card input[type="text"],
+.modal-card input[type="number"] {
+    width: 100%;
+    padding: 0.85rem 1.2rem;
+    border-radius: var(--radius-card-sm);
+    border: var(--border-espresso);
+    background-color: var(--bg-page);
+    font-size: 0.95rem;
+    color: var(--espresso);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.modal-card select:focus,
+.modal-card input[type="text"]:focus,
+.modal-card input[type="number"]:focus {
+    background-color: var(--white);
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(234, 150, 66, 0.3);
+}
+
+.modal-card label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--espresso);
+}
+
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+/* Inventory product card image */
+.inventory-product-card .inv-card-top img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid var(--espresso);
+}
+
+/* Badge status colors */
+.badge-instock[data-status="IN STOCK"] {
+    background: #98e6d1;
+    color: #1b5e3a;
+    border-color: #1b5e3a;
+}
+
+.badge-instock[data-status="LOW STOCK"] {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #f59e0b;
+}
+
+.badge-instock[data-status="OUT OF STOCK"] {
+    background: #fecaca;
+    color: #991b1b;
+    border-color: #ef4444;
+}
+
+/* Toggle Switch for Store Status */
+.toggle-switch {
+    display: inline-block;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: #27ae60;
+    border-color: #27ae60;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(34px);
+    background-color: var(--cream);
+}
+
+.toggle-slider::before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--espresso);
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-slider {
+    position: relative;
+    display: inline-block;
+    width: 68px;
+    height: 34px;
+    background-color: #e0e0e0;
+    border-radius: 34px;
+    border: 2px solid var(--espresso);
+    cursor: pointer;
+    transition: .3s;
+}
+
+/* Store Settings Form */
+.store-settings-section {
+    margin-bottom: 2.5rem;
+}
+
+.store-settings-header {
+    margin-bottom: 1.5rem;
+}
+
+.store-settings-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--espresso);
+}
+
+.settings-group {
+    background: var(--bg-page);
+    border: 1.5px solid var(--espresso);
+    border-radius: var(--radius-card-sm);
+    padding: 1.25rem;
+}
+
+.settings-group h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--espresso);
+}
+
+.settings-group label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--espresso-soft);
+}
+
+.settings-group input[type="time"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card-sm);
+    border: var(--border-espresso);
+    background-color: var(--bg-card);
+    font-size: 0.95rem;
+    color: var(--espresso);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.settings-group input[type="time"]:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(234, 150, 66, 0.3);
+}
+
+/* ==========================================================================
    CUSTOMIZE PAGE STYLES
    ========================================================================= */
 .customize-section {

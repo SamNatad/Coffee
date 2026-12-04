@@ -114,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. Filter tabs functionality
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const productCards = document.querySelectorAll('.product-card');
 
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
@@ -122,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.classList.add('active');
 
             const category = button.getAttribute('data-category');
+            const productCards = document.querySelectorAll('.product-card'); // Query fresh each time
 
             productCards.forEach(card => {
                 if (category === 'all' || card.getAttribute('data-category') === category) {
@@ -156,6 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 7. Live open/closed status
     function updateStatus() {
+        // First check for manual override in storeSettings
+        const storeSettings = JSON.parse(localStorage.getItem('storeSettings')) || null;
+        
+        // If manual override is set, use it
+        if (storeSettings && storeSettings.manualOverride === true) {
+            const isOpen = storeSettings.isOpen;
+            const badges = document.querySelectorAll('#statusBadge, .live-status-pill');
+            badges.forEach(badge => {
+                if (isOpen) {
+                    badge.textContent = 'Open Now';
+                    badge.classList.remove('closed');
+                    badge.classList.add('open');
+                } else {
+                    badge.textContent = 'Closed';
+                    badge.classList.remove('open');
+                    badge.classList.add('closed');
+                }
+            });
+            
+            // Also update side menu dot
+            const sideMenuStatusDot = document.querySelector('.side-menu-footer .hours-live-dot');
+            if (sideMenuStatusDot) {
+                sideMenuStatusDot.style.backgroundColor = isOpen ? '#27ae60' : '#e74c3c';
+                sideMenuStatusDot.style.boxShadow = isOpen 
+                    ? '0 0 0 3px rgba(39, 174, 96, 0.2)' 
+                    : '0 0 0 3px rgba(231, 76, 60, 0.2)';
+            }
+            return;
+        }
+
+        // Otherwise fall back to automatic time-based calculation
         const now = new Date();
         const day = now.getDay();
         const hour = now.getHours();

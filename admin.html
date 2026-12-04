@@ -160,6 +160,116 @@
                 <div id="inventoryProductGrid" class="inventory-product-grid" aria-live="polite"></div>
             </div>
 
+            <!-- Spacer -->
+            <div style="height: 2.5rem;"></div>
+
+            <!-- Store Settings (Hours & Status) -->
+            <div class="dashboard-section store-settings-section" id="admin-store-settings">
+                <div class="store-settings-header">
+                    <h3><i data-lucide="clock" style="width: 20px; height: 20px;"></i> Store Hours &amp; Status</h3>
+                </div>
+                <form id="storeSettingsForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div class="settings-group">
+                        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem; color: var(--espresso); border-bottom: 1.5px solid var(--espresso); padding-bottom: 0.5rem;">Weekday Hours (Mon-Fri)</h4>
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 120px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Open Time</label>
+                                <input type="time" id="weekdayOpen" name="weekdayOpen" required style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none;">
+                            </div>
+                            <div style="flex: 1; min-width: 120px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Close Time</label>
+                                <input type="time" id="weekdayClose" name="weekdayClose" required style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem; color: var(--espresso); border-bottom: 1.5px solid var(--espresso); padding-bottom: 0.5rem;">Weekend Hours (Sat-Sun)</h4>
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 120px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Open Time</label>
+                                <input type="time" id="weekendOpen" name="weekendOpen" required style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none;">
+                            </div>
+                            <div style="flex: 1; min-width: 120px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem;">Close Time</label>
+                                <input type="time" id="weekendClose" name="weekendClose" required style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h4 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem; color: var(--espresso); border-bottom: 1.5px solid var(--espresso); padding-bottom: 0.5rem;">Store Status</h4>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="toggle-switch" style="position: relative; width: 68px; height: 34px;">
+                                <input type="checkbox" id="storeStatusToggle" name="storeStatus" style="opacity: 0; width: 0; height: 0;">
+                                <label for="storeStatusToggle" class="toggle-slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e0e0e0; transition: .3s; border-radius: 34px; border: 2px solid var(--espresso);"></label>
+                            </div>
+                            <span id="storeStatusLabel" style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--espresso);">CLOSED</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--espresso-muted); margin-top: 0.5rem;">Toggle to manually override store open/closed status</p>
+                    </div>
+                    <div class="settings-group" style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 0.85rem; padding-top: 1rem; border-top: 1.5px dashed rgba(56, 28, 9, 0.15);">
+                        <button type="submit" class="btn-primary" style="padding: 0.85rem 2rem;">Save Settings</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Add Product Modal -->
+            <div id="addProductModal" class="modal-overlay">
+                <div class="modal-card" style="max-width: 560px;">
+                    <div class="modal-header">
+                        <div class="success-icon"><i data-lucide="package-plus" style="width: 38px; height: 38px; color: var(--caramel);"></i></div>
+                        <h3>Add New Product</h3>
+                    </div>
+                    <form id="addProductForm">
+                        <div class="modal-body" style="text-align: left; padding: 0 0.5rem;">
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="productName">Product Name <span style="color: #c0392b;">*</span></label>
+                                <input type="text" id="productName" name="productName" required placeholder="e.g., Caramel Macchiato" style="width: 100%; padding: 0.85rem 1.2rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none; transition: var(--transition-fast);">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="productCategory">Category <span style="color: #c0392b;">*</span></label>
+                                <select id="productCategory" name="productCategory" required style="width: 100%; padding: 0.85rem 1.2rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none; transition: var(--transition-fast);">
+                                    <option value="">Select Category</option>
+                                    <option value="Hot Coffee">Hot Coffee</option>
+                                    <option value="Iced Drinks">Iced Drinks</option>
+                                    <option value="Pastries">Pastries</option>
+                                    <option value="Seasonal Special">Seasonal Special</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="productStockStatus">Initial Stock Status <span style="color: #c0392b;">*</span></label>
+                                <select id="productStockStatus" name="productStockStatus" required style="width: 100%; padding: 0.85rem 1.2rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none; transition: var(--transition-fast);">
+                                    <option value="IN STOCK">IN STOCK</option>
+                                    <option value="LOW STOCK">LOW STOCK</option>
+                                    <option value="OUT OF STOCK">OUT OF STOCK</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="productPrice">Price (₱) <span style="color: #c0392b;">*</span></label>
+                                <input type="number" id="productPrice" name="productPrice" required min="0" step="0.01" placeholder="e.g., 150.00" style="width: 100%; padding: 0.85rem 1.2rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none; transition: var(--transition-fast);">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label for="productImage">Product Image <span style="color: #c0392b;">*</span></label>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <input type="file" id="productImage" name="productImage" accept="image/*" required style="padding: 0.85rem 1.2rem; border-radius: var(--radius-card-sm); border: var(--border-espresso); background-color: var(--bg-page); font-size: 0.95rem; color: var(--espresso); outline: none; transition: var(--transition-fast); cursor: pointer;">
+                                    <div id="imagePreview" style="display: none; align-items: center; gap: 12px; padding: 10px; background: var(--bg-page); border: 1.5px dashed var(--espresso); border-radius: var(--radius-card-sm);">
+                                        <img id="previewImg" src="" alt="Preview" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--espresso);">
+                                        <span id="previewName" style="font-size: 0.9rem; color: var(--espresso-soft);"></span>
+                                        <button type="button" id="removeImageBtn" style="margin-left: auto; padding: 4px 10px; background: #fff5f5; color: #c0392b; border: 1.5px solid #c0392b; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; cursor: pointer;">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-actions" style="display: flex; gap: 0.85rem; justify-content: flex-end; margin-top: 1.5rem; padding-top: 1rem; border-top: 1.5px dashed rgba(56, 28, 9, 0.15);">
+                            <button type="button" id="cancelAddProductBtn" class="btn-secondary">Cancel</button>
+                            <button type="submit" class="btn-primary">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div id="adminToast" class="toast"></div>
+
 <!-- Live Order Management -->
             <div class="dashboard-section" id="admin-orders">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
@@ -220,6 +330,8 @@
             initSalesGraphs();
             renderInventoryProducts();
             renderCustomerAccounts();
+            initAddProductModal();
+            initStoreSettings();
         });
 
         function logoutUser() {
@@ -278,9 +390,14 @@
                         </select>
                     </td>
                     <td>
-                        <button class="btn-delete" data-id="${order.orderId}" style="padding: 4px 10px; border-radius: var(--radius-pill); border: 1.5px solid #c0392b; background: #fff5f5; color: #c0392b; font-weight: 700; cursor: pointer;">
-                            Delete
-                        </button>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                            <button class="btn-print-receipt" data-id="${order.orderId}" style="padding: 4px 10px; border-radius: var(--radius-pill); border: 1.5px solid var(--espresso); background: var(--bg-card); color: var(--espresso); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem;">
+                                <i data-lucide="printer" style="width: 14px; height: 14px;"></i> Print
+                            </button>
+                            <button class="btn-delete" data-id="${order.orderId}" style="padding: 4px 10px; border-radius: var(--radius-pill); border: 1.5px solid #c0392b; background: #fff5f5; color: #c0392b; font-weight: 700; cursor: pointer;">
+                                Delete
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -299,6 +416,17 @@
                 });
             });
 
+            // Print Receipt handler
+            document.querySelectorAll('.btn-print-receipt').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    const order = orders.find(o => o.orderId === id);
+                    if (order) {
+                        printOrderReceipt(order);
+                    }
+                });
+            });
+
             // Delete handler
             document.querySelectorAll('.btn-delete').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -312,6 +440,61 @@
             });
 
             if (window.lucide) lucide.createIcons();
+        }
+
+        function printOrderReceipt(order) {
+            const printWindow = window.open('', '_blank');
+            const itemsHtml = order.items.map(item => `<li>${item}</li>`).join('');
+            const currentDate = new Date().toLocaleString('en-PH', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Receipt - ${order.orderId}</title>
+                    <style>
+                        body { font-family: 'Plus Jakarta Sans', sans-serif; max-width: 320px; margin: 0 auto; padding: 20px; font-size: 13px; }
+                        .header { text-align: center; border-bottom: 2px solid #381c09; padding-bottom: 15px; margin-bottom: 15px; }
+                        .logo { font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 700; color: #381c09; margin-bottom: 5px; }
+                        .tagline { font-size: 11px; color: #7a5438; text-transform: uppercase; letter-spacing: 1px; }
+                        .info-row { display: flex; justify-content: space-between; margin: 6px 0; }
+                        .items { border-top: 1px dashed #381c09; border-bottom: 1px dashed #381c09; padding: 10px 0; margin: 10px 0; }
+                        .items ul { margin: 0; padding-left: 18px; }
+                        .items li { margin: 4px 0; }
+                        .total { font-weight: 700; font-size: 16px; text-align: right; color: #381c09; margin-top: 10px; }
+                        .status { text-align: center; padding: 8px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 4px; font-weight: 600; color: #b45309; }
+                        .footer { text-align: center; margin-top: 20px; font-size: 11px; color: #7a5438; }
+                        @media print { body { margin: 0; padding: 0; } .no-print { display: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="logo">Unknown Coffee</div>
+                        <div class="tagline">Davao City</div>
+                    </div>
+                    <div class="info-row"><span>Order ID:</span><strong>${order.orderId}</strong></div>
+                    <div class="info-row"><span>Customer:</span><strong>${order.customerName}</strong></div>
+                    <div class="info-row"><span>Date:</span><span>${currentDate}</span></div>
+                    <div class="info-row"><span>Status:</span><span>${order.status}</span></div>
+                    <div class="items">
+                        <strong>Items:</strong>
+                        <ul>${itemsHtml}</ul>
+                    </div>
+                    <div class="total">Total: ₱${order.totalPrice.toFixed(2)}</div>
+                    <div class="status">Status: ${order.status} — ${order.status === 'Pending' ? 'Awaiting confirmation' : order.status === 'Preparing' ? 'Being prepared' : order.status === 'Completed' ? 'Ready for pickup' : 'Cancelled'}</div>
+                    <div class="footer">Thank you for your order!<br>Unknown Coffee Roastery &bull; Davao City</div>
+                    <script>window.onload = function() { window.print(); window.onafterprint = function() { window.close(); }; }<\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
         }
 
         function updateAnalytics() {
@@ -557,23 +740,36 @@
 
         // Inventory & Price Adjustments
         let inventoryProducts = JSON.parse(localStorage.getItem('inventoryProducts')) || [
-            { id: 1, name: 'Americano', category: 'Hot Coffee', price: 120 },
-            { id: 2, name: 'Spanish Latte', category: 'Hot Coffee', price: 150 },
-            { id: 3, name: 'Caramel Macchiato', category: 'Hot Coffee', price: 160 },
-            { id: 4, name: 'Flat White', category: 'Hot Coffee', price: 145 },
-            { id: 5, name: 'Iced Spanish Latte', category: 'Iced Drinks', price: 160 },
-            { id: 6, name: 'Iced Caramel Macchiato', category: 'Iced Drinks', price: 165 },
-            { id: 7, name: 'Iced Salted Caramel Cold Brew', category: 'Iced Drinks', price: 170 },
-            { id: 8, name: 'Iced Matcha Espresso Latte', category: 'Iced Drinks', price: 175 },
-            { id: 9, name: 'Iced Chocolate', category: 'Iced Drinks', price: 140 },
-            { id: 10, name: 'Butter Croissant', category: 'Pastries', price: 95 },
-            { id: 11, name: 'Chocolate Chip Cookie', category: 'Pastries', price: 85 },
-            { id: 12, name: 'Ube Coconut Latte', category: 'Seasonal Special', price: 170 },
-            { id: 13, name: 'Tablea Mocha', category: 'Seasonal Special', price: 165 }
+            { id: 1, name: 'Americano', category: 'Hot Coffee', price: 120, stockStatus: 'IN STOCK', image: 'Image/Hot coffee/Americano.jpg' },
+            { id: 2, name: 'Spanish Latte', category: 'Hot Coffee', price: 150, stockStatus: 'IN STOCK', image: 'Image/Hot coffee/Spanish Latte.jpg' },
+            { id: 3, name: 'Caramel Macchiato', category: 'Hot Coffee', price: 160, stockStatus: 'IN STOCK', image: 'Image/Hot coffee/Caramel macchiato.jpg' },
+            { id: 4, name: 'Flat White', category: 'Hot Coffee', price: 145, stockStatus: 'IN STOCK', image: 'Image/Hot coffee/flat white.jpg' },
+            { id: 5, name: 'Iced Spanish Latte', category: 'Iced Drinks', price: 160, stockStatus: 'IN STOCK', image: 'Image/Ice coffee/ice spanish latte.jpg' },
+            { id: 6, name: 'Iced Caramel Macchiato', category: 'Iced Drinks', price: 165, stockStatus: 'IN STOCK', image: 'Image/Ice coffee/Iced Caramel Macchiato.jpg' },
+            { id: 7, name: 'Iced Salted Caramel Cold Brew', category: 'Iced Drinks', price: 170, stockStatus: 'IN STOCK', image: 'Image/Ice coffee/Iced Salted Caramel Cold Brew.jpg' },
+            { id: 8, name: 'Iced Matcha Espresso Latte', category: 'Iced Drinks', price: 175, stockStatus: 'IN STOCK', image: 'Image/Ice coffee/Iced Matcha Espresso Latte.jpg' },
+            { id: 9, name: 'Iced Chocolate', category: 'Iced Drinks', price: 140, stockStatus: 'IN STOCK', image: 'Image/Ice coffee/Iced Chocolate.jpg' },
+            { id: 10, name: 'Butter Croissant', category: 'Pastries', price: 95, stockStatus: 'IN STOCK', image: 'Image/Pastries/Butter Croissant.jpg' },
+            { id: 11, name: 'Chocolate Chip Cookie', category: 'Pastries', price: 85, stockStatus: 'IN STOCK', image: 'Image/Pastries/Chocolate Chip Cookie.jpg' },
+            { id: 12, name: 'Ube Coconut Latte', category: 'Seasonal Special', price: 170, stockStatus: 'IN STOCK', image: 'Image/Seasonal Special/Ube Coconut Latte.jpg' },
+            { id: 13, name: 'Tablea Mocha', category: 'Seasonal Special', price: 165, stockStatus: 'IN STOCK', image: 'Image/Seasonal Special/Tablea Mocha.jpg' }
         ];
 
         function saveInventory() {
             localStorage.setItem('inventoryProducts', JSON.stringify(inventoryProducts));
+            // Also sync to customer menu storage
+            localStorage.setItem('menuProducts', JSON.stringify(inventoryProducts));
+        }
+
+        function showAdminToast(message) {
+            const toast = document.getElementById('adminToast');
+            if (toast) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
         }
 
         function renderInventoryProducts() {
@@ -582,14 +778,17 @@
             grid.innerHTML = inventoryProducts.map(p => `
                 <div class="inventory-product-card" data-id="${p.id}">
                     <div class="inv-card-top">
-                        <div>
-                            <h4 class="inv-product-name">${p.name}</h4>
-                            <p class="inv-product-cat">${p.category}</p>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--espresso);">` : ''}
+                            <div>
+                                <h4 class="inv-product-name">${p.name}</h4>
+                                <p class="inv-product-cat">${p.category}</p>
+                            </div>
                         </div>
                         <button type="button" class="btn-delete-x" data-id="${p.id}" aria-label="Delete">×</button>
                     </div>
                     <div class="inv-badge-row">
-                        <span class="badge-instock">IN STOCK</span>
+                        <span class="badge-instock" data-status="${p.stockStatus}">${p.stockStatus}</span>
                     </div>
                     <div class="inv-price-row">
                         <label>Price (₱):</label>
@@ -604,6 +803,7 @@
                     inventoryProducts = inventoryProducts.filter(p => p.id !== id);
                     saveInventory();
                     renderInventoryProducts();
+                    showAdminToast('Product deleted');
                 });
             });
 
@@ -611,7 +811,11 @@
                 input.addEventListener('change', (e) => {
                     const id = Number(e.target.getAttribute('data-id'));
                     const prod = inventoryProducts.find(p => p.id === id);
-                    if (prod) { prod.price = Number(e.target.value); saveInventory(); }
+                    if (prod) { 
+                        prod.price = Number(e.target.value); 
+                        saveInventory(); 
+                        showAdminToast(`Price updated for ${prod.name} — ₱${prod.price.toFixed(2)}`);
+                    }
                 });
             });
 
@@ -660,7 +864,12 @@
                     <div class="customer-account-card" data-username="${customer.username}">
                         <div class="customer-card-header">
                             <h4 class="customer-name">${customer.username}</h4>
-                            <span class="customer-type-badge ${customerTypeClass}">${customerType}</span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="customer-type-badge ${customerTypeClass}">${customerType}</span>
+                                <button type="button" class="btn-delete-customer" data-username="${customer.username}" aria-label="Delete customer" style="background: #fff5f5; color: #c0392b; border: 1.5px solid #c0392b; border-radius: 50%; width: 28px; height: 28px; font-weight: 900; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0;">
+                                    <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="customer-card-details">
                             <div class="customer-detail-row">
@@ -677,18 +886,179 @@
                 `;
             }).join('');
 
+            // Add delete customer handlers
+            grid.querySelectorAll('.btn-delete-customer').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const username = e.currentTarget.getAttribute('data-username');
+                    if (confirm(`Are you sure you want to permanently delete customer "${username}" and all their data?`)) {
+                        const users = JSON.parse(localStorage.getItem('coffeeUsers')) || {};
+                        delete users[username];
+                        localStorage.setItem('coffeeUsers', JSON.stringify(users));
+                        renderCustomerAccounts();
+                        showAdminToast(`Customer "${username}" deleted permanently`);
+                    }
+                });
+            });
+
             if (window.lucide) lucide.createIcons();
         }
 
         document.getElementById('addInventoryProductBtn').addEventListener('click', () => {
-            const name = prompt('Product name:');
-            if (!name) return;
-            const category = prompt('Category:') || 'General';
-            const price = Number(prompt('Price (₱):') || 0);
-            inventoryProducts.push({ id: Date.now(), name, category, price });
-            saveInventory();
-            renderInventoryProducts();
+            const modal = document.getElementById('addProductModal');
+            if (modal) modal.classList.add('show');
         });
+
+        function initAddProductModal() {
+            const modal = document.getElementById('addProductModal');
+            const form = document.getElementById('addProductForm');
+            const cancelBtn = document.getElementById('cancelAddProductBtn');
+            const imageInput = document.getElementById('productImage');
+            const previewContainer = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            const previewName = document.getElementById('previewName');
+            const removeImageBtn = document.getElementById('removeImageBtn');
+
+            let selectedImageData = null;
+
+            // Image preview handler
+            imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        selectedImageData = event.target.result;
+                        previewImg.src = selectedImageData;
+                        previewName.textContent = file.name;
+                        previewContainer.style.display = 'flex';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Remove image handler
+            removeImageBtn.addEventListener('click', () => {
+                selectedImageData = null;
+                imageInput.value = '';
+                previewContainer.style.display = 'none';
+                previewImg.src = '';
+                previewName.textContent = '';
+            });
+
+            // Cancel button
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.remove('show');
+                resetForm();
+            });
+
+            // Close modal on overlay click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                    resetForm();
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('productName').value.trim();
+                const category = document.getElementById('productCategory').value;
+                const stockStatus = document.getElementById('productStockStatus').value;
+                const price = Number(document.getElementById('productPrice').value);
+                
+                if (!name || !category || !price || !selectedImageData) {
+                    showAdminToast('Please fill all fields and upload an image');
+                    return;
+                }
+
+                const newProduct = {
+                    id: Date.now(),
+                    name,
+                    category,
+                    price,
+                    stockStatus,
+                    image: selectedImageData
+                };
+
+                inventoryProducts.push(newProduct);
+                saveInventory();
+                renderInventoryProducts();
+                showAdminToast(`Product "${name}" added successfully!`);
+                modal.classList.remove('show');
+                resetForm();
+            });
+
+            function resetForm() {
+                form.reset();
+                selectedImageData = null;
+                previewContainer.style.display = 'none';
+                previewImg.src = '';
+                previewName.textContent = '';
+            }
+        }
+
+        function initStoreSettings() {
+            const form = document.getElementById('storeSettingsForm');
+            const toggle = document.getElementById('storeStatusToggle');
+            const statusLabel = document.getElementById('storeStatusLabel');
+
+            // Load settings from localStorage
+            const storeSettings = JSON.parse(localStorage.getItem('storeSettings')) || {
+                weekdayOpen: '06:00',
+                weekdayClose: '20:00',
+                weekendOpen: '07:00',
+                weekendClose: '21:00',
+                isOpen: false
+            };
+
+            // Populate form fields
+            document.getElementById('weekdayOpen').value = storeSettings.weekdayOpen;
+            document.getElementById('weekdayClose').value = storeSettings.weekdayClose;
+            document.getElementById('weekendOpen').value = storeSettings.weekendOpen;
+            document.getElementById('weekendClose').value = storeSettings.weekendClose;
+            toggle.checked = storeSettings.isOpen;
+            statusLabel.textContent = storeSettings.isOpen ? 'OPEN' : 'CLOSED';
+            statusLabel.style.color = storeSettings.isOpen ? '#27ae60' : '#c0392b';
+
+            // Initialize admin side menu status dot
+            updateAdminStatusBadge(storeSettings.isOpen);
+
+            // Toggle handler
+            toggle.addEventListener('change', () => {
+                const isOpen = toggle.checked;
+                statusLabel.textContent = isOpen ? 'OPEN' : 'CLOSED';
+                statusLabel.style.color = isOpen ? '#27ae60' : '#c0392b';
+            });
+
+            // Form submit handler
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const newSettings = {
+                    weekdayOpen: document.getElementById('weekdayOpen').value,
+                    weekdayClose: document.getElementById('weekdayClose').value,
+                    weekendOpen: document.getElementById('weekendOpen').value,
+                    weekendClose: document.getElementById('weekendClose').value,
+                    isOpen: toggle.checked,
+                    manualOverride: true
+                };
+
+                localStorage.setItem('storeSettings', JSON.stringify(newSettings));
+                showAdminToast('Store settings saved successfully!');
+
+                // Also update the live status badge on admin page if it exists
+                updateAdminStatusBadge(newSettings.isOpen);
+            });
+        }
+
+        function updateAdminStatusBadge(isOpen) {
+            // Update the status badge in the admin panel's side menu footer if present
+            const adminStatusBadge = document.querySelector('.side-menu-footer .hours-live-dot');
+            if (adminStatusBadge) {
+                adminStatusBadge.style.backgroundColor = isOpen ? '#27ae60' : '#e74c3c';
+            }
+        }
 
         window.addEventListener('resize', () => {
             initSalesGraphs();

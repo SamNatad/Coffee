@@ -518,12 +518,35 @@
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
 
+            // Default products (seeded to localStorage on first load so products show on GitHub Pages)
+            const defaultProducts = [
+                { name: 'Americano', category: 'Hot Coffee', price: 120, description: 'Rich espresso diluted with hot water for a smooth, bold cup.', image: 'Image/Hot coffee/Americano.jpg' },
+                { name: 'Spanish Latte', category: 'Hot Coffee', price: 150, description: 'Espresso combined with steamed milk and sweet condensed milk.', image: 'Image/Hot coffee/Spanish Latte.jpg' },
+                { name: 'Caramel Macchiato', category: 'Hot Coffee', price: 160, description: 'Fresh espresso layered over steamed milk, vanilla syrup, and caramel drizzle.', image: 'Image/Hot coffee/Caramel macchiato.jpg' },
+                { name: 'Flat White', category: 'Hot Coffee', price: 140, description: 'Double espresso shot poured over velvety microfoam milk.', image: 'Image/Hot coffee/flat white.jpg' },
+                { name: 'Iced Spanish Latte', category: 'Iced Drinks', price: 160, description: 'Espresso with cold milk, condensed milk, and ice.', image: 'Image/Ice coffee/ice spanish latte.jpg' },
+                { name: 'Iced Caramel Macchiato', category: 'Iced Drinks', price: 170, description: 'Cold espresso and milk layered over ice with rich caramel drip.', image: 'Image/Ice coffee/Iced Caramel Macchiato.jpg' },
+                { name: 'Iced Salted Caramel Cold Brew', category: 'Iced Drinks', price: 180, description: 'Smooth 12-hour cold brew topped with salted caramel cream foam.', image: 'Image/Ice coffee/Iced Salted Caramel Cold Brew.jpg' },
+                { name: 'Iced Matcha Espresso Latte', category: 'Iced Drinks', price: 170, description: 'Layered drink with premium Japanese matcha, milk, and espresso float.', image: 'Image/Ice coffee/Iced Matcha Espresso Latte.jpg' },
+                { name: 'Iced Chocolate', category: 'Iced Drinks', price: 130, description: 'Rich dark chocolate sauce mixed with fresh cold milk and ice.', image: 'Image/Ice coffee/Iced Chocolate.jpg' },
+                { name: 'Butter Croissant', category: 'Pastries', price: 90, description: 'Flaky, golden, freshly baked authentic French butter pastry.', image: 'Image/Pastries/Butter Croissant.jpg' },
+                { name: 'Chocolate Chip Cookie', category: 'Pastries', price: 60, description: 'Soft-baked chunky chocolate chip cookie with rich melted chocolate pockets.', image: 'Image/Pastries/Chocolate Chip Cookie.jpg' },
+                { name: 'Ube Coconut Latte', category: 'Seasonal Special', price: 170, description: 'Espresso mixed with rich purple yam (ube) milk and creamy coconut foam.', image: 'Image/Seasonal Special/Ube Coconut Latte.jpg' },
+                { name: 'Tablea Mocha', category: 'Seasonal Special', price: 150, description: 'Espresso brewed with traditional Philippine roasted cacao tablea.', image: 'Image/Seasonal Special/Tablea Mocha.jpg' }
+            ];
+
             // Get products from localStorage (synced with admin), fallback to default if empty
             let products = JSON.parse(localStorage.getItem('menuProducts')) || [];
             
             // If no products in localStorage, initialize with defaults from admin
             if (products.length === 0) {
                 products = JSON.parse(localStorage.getItem('inventoryProducts')) || [];
+            }
+
+            // Seed defaults on first load so products appear on fresh deploys (e.g. GitHub Pages)
+            if (products.length === 0) {
+                products = defaultProducts;
+                localStorage.setItem('menuProducts', JSON.stringify(defaultProducts));
             }
 
             // Category mapping for filter tabs
